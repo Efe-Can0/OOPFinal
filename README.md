@@ -14,3 +14,14 @@ Every trap you touch takes away health, and green potions give some of it back. 
 ## How to play
 
 Open `Assets/Scenes/Main.unity` and press Play. Use WASD or the arrow keys to move.
+
+## Step 2 - Inheritance
+
+`Interactable` handles trigger entry once. It finds a living Player, calls the virtual `Apply` method and removes single-use objects. The existing Trap and Potion components inherit this code. Do not add a separate Interactable component.
+
+| Child | Inspector amount | Destroy After Use | Apply |
+| --- | ---: | --- | --- |
+| Trap | 20 | Off | Subtract health |
+| Potion | 25 | On | Add health |
+
+Try two traps and a potion. Health should go from 100 to 80 to 60 to 85. Traps stay in the scene. A potion disappears even at full health.
