@@ -1,17 +1,14 @@
 using UnityEngine;
 
-// MAIN CHARACTER: the cube the player moves with WASD / arrow keys.
 public class Player : MonoBehaviour
 {
-    // values we set in the Inspector (private, but visible in Unity)
     [SerializeField] private string playerName = "Cube";
     [SerializeField] private float speed = 5f;
     [SerializeField] private int maxHealth = 100;
 
-    private PlayerStats stats;   // object of our data class
-    private int health;          // the protected value
+    private PlayerStats stats;
+    private int health;
 
-    // PROTECTED VALUE: the setter has a guard
     public int Health
     {
         get { return health; }
@@ -19,23 +16,21 @@ public class Player : MonoBehaviour
         {
             if (value < 0)
             {
-                value = 0;                 // never below the minimum
+                value = 0;
             }
             if (value > stats.MaxHealth)
             {
-                value = stats.MaxHealth;   // never above the maximum
+                value = stats.MaxHealth;
             }
             health = value;
         }
     }
 
-    // CALCULATED PROPERTY: only get, no field behind it
     public bool IsAlive
     {
         get { return health > 0; }
     }
 
-    // start values are set here (a MonoBehaviour has no constructor)
     private void Start()
     {
         stats = new PlayerStats(playerName, speed, maxHealth);
@@ -43,22 +38,20 @@ public class Player : MonoBehaviour
         Debug.Log(stats.PlayerName + " starts with " + Health + " health");
     }
 
-    // keyboard movement, every frame
     private void Update()
     {
         if (!IsAlive)
         {
-            return;   // a dead player cannot move
+            return;
         }
 
-        float x = Input.GetAxis("Horizontal");   // A/D or left/right
-        float z = Input.GetAxis("Vertical");     // W/S or up/down
+        float x = Input.GetAxis("Horizontal");
+        float z = Input.GetAxis("Vertical");
 
         Vector3 move = new Vector3(x, 0f, z);
         transform.Translate(move * stats.Speed * Time.deltaTime);
     }
 
-    // simple text on the screen
     private void OnGUI()
     {
         if (stats == null)
